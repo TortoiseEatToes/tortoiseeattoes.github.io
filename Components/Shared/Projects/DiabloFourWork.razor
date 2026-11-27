@@ -21,21 +21,47 @@
 	<MudDivider />
 
 	<MudText Typo=Typo.h4>Implemented EFCore and Aspire into our database</MudText>
+	<MudText Typo=Typo.body1>
+		As our internal build system grew, some anti-patterns started emerging where having a database with an API was the solve.
+		I proposed we used <MudLink Href="https://learn.microsoft.com/en-us/ef/core/">EF Core</MudLink>.  
+		So my manager asked me to throw together a proposal.  
+		I gave a brief presentation showing how to make a migration with an example database and leadership told me to ship it.
+		Fast forward to today and we have 100 Xbox console accounts in one table and all consoles in another table.
+		This allows our test farm to dynamically grab consoles and accounts without having to associate a host machine, console, and account to eachother.  
+		That old method proved to be brittle and hard to quickly borrow hardware from.
+		Now you can simply go to our internal website and one click check out a console that you'd like to run tests with.  
+		It also has the added bonus of allowing us to observe all consoles states from a handy dashboard and offline/borrow indivdiual hardware or accounts.
+	</MudText>
 	<MudDivider />
 
 	<MudText Typo=Typo.h4>Removing all cheat related code from the D4 codebase</MudText>
+	<MudText Typo=Typo.body1>
+		This one is straight-forward, but was definitely worth doing.  
+		Around the 1 year out mark, we started to be serious about security and ensuring that the release build had as few avenues for hacks as possible in it.  
+		Given all my work with automated testing, I was very familiar with all the cheat related functions in our codebase.
+		So I brought up my concerns with my manager and got a task in to go through and ensure that all automated testing related functionality was macro-d out at compile time.  
+		As much as possible, I tried to ensure that entire C++ files were macro'd out over trying to swiss-cheese the code.
+		All told I had to touch around 100 files.  At the time, I thought it'd be easiest to do it all at one go.  It was a cursed problem where disabling a key files would cause a lot of secondary files to not compile properly.
+		This unfortunately did have the side effect of actually breaking some retry logic for sub-zone transfers.
+		If you got stuck on the bridge out of Kyovashad during the open beta, sorry about that.
+		That was a hard lesson on my part.
+		Stopping hacks is a never-ending battle, but I can proudly say I did my part to ensure those functions never existed in the release build from the start.
+	</MudText>
 	<MudDivider />
 
 	<MudText Typo=Typo.h4>Post Launch</MudText>
 	<YouTubeEmbed Source="https://www.youtube.com/embed/2Rl6sFoeOSU?si=jaDwrgkCDX7tHhIf" />
 	<MudLink Href="https://gdcvault.com/play/1034353/Embracing-Art-Performance-on-Diablo" target="_blank">Emracing Art Performance on Diablo</MudLink>
-
-	
-
-	<MudText Typo=Typo.h4>Blizzcon 1 & Blizzcon 2</MudText>
 	<MudDivider />
+	
 	<MudText Typo=Typo.h4>Closing out</MudText>
-	<MudText Typo=Typo.h4>Tale of Sara??? + 5 year sword?</MudText>
+	<MudText Typo=Typo.body1>
+		I'm darn proud of the work I did in D4.  
+		There are not many companies that I can work at where I can interact with code and tech that is brand new and almost as old as I am.  
+		This provided plenty of unique challenges.  
+		I even got to work the Hells Ink shift at Blizzcon in 2023 and the demo station in 2026.
+		I can mark it off with this fancy sword I got as well.
+	</MudText>
 </PaperBackground>
 
 @code {
