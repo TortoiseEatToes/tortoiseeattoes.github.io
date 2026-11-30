@@ -2,21 +2,22 @@
 
 <PageTitle>About</PageTitle>
 
-<MudStack Class="flex-grow-1">
-	<ConstructionWarning />
+<MudBreakpointProvider>
+	<MudHidden Breakpoint=Breakpoint.SmAndDown>
+		<MudStack Row=true Justify=Justify.Center AlignItems=@AlignItems.Center Spacing=10 Class="flex-grow-1">
+			<AboutMeImage/>
+			<MudDivider Vertical=true />
+			<AboutMeText />
+		</MudStack>
+	</MudHidden>
 
-	<MudStack Row=true Justify=Justify.Center AlignItems=@AlignItems.Center Spacing=10 Class="flex-grow-1">
-		<img src="images/Kittens.jpg" alt="Kittens Image" style="width:300px;height:300px;" />
-		<MudDivider Vertical=true/>
-		<MudText>
-			My name is Sara Asmussen.  
-			Professionally, I like to joke that I'm an IRL support main.  
-			I'm happiest at work building tools and systems that empower others to do their best work.  
-			On my own time, I enjoy making games, a bit of homelabbing, playing games, and practicing swordsmanship.
-			Occasionally, I like to volunteer to coach game jams and students on the side.
-		</MudText>
-	</MudStack>
-</MudStack>
+	<MudHidden Breakpoint=Breakpoint.MdAndUp>
+		<MudStack Class="flex-grow-1">
+			<AboutMeImage/>
+			<AboutMeText />
+		</MudStack>
+	</MudHidden>
+</MudBreakpointProvider>
 
 @code {
     
