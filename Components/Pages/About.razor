@@ -4,26 +4,18 @@
 
 <MudStack Class="flex-grow-1">
 	<ConstructionWarning />
-	<MudCard Class="d-flex">
-		<MudCardContent Class="d-flex flex-column">
-			<MudStack Row="@true">
-				<MudText Typo=Typo.h3>Hello!!!</MudText>
-				<img src="images/Tortoise_Wave.png" alt="Tortoise Wave Image" style="width:50px;height:50px;" />
-			</MudStack>
 
-			<MudText>
-				My name is Sara Asmussen.  I like to joke that I'm an IRL support main in that I love building tools that empower other folks.
-			</MudText>
-
-			<MudText>
-				I enjoy making games, playing games, and practicing swordsmanship!!!  Occasionally, I like to volunteer to coach game jams and students on the side.
-			</MudText>
-
-			<MudText>As a parting gift, here is a picture of my silly goofballs Wisco and Disco</MudText>
-
-			<img src="images/Kittens.jpg" alt="Kittens Image" style="width:300px;height:300px;" />
-		</MudCardContent>
-	</MudCard>
+	<MudStack Row=true Justify=Justify.Center AlignItems=@AlignItems.Center Spacing=10 Class="flex-grow-1">
+		<img src="images/Kittens.jpg" alt="Kittens Image" style="width:300px;height:300px;" />
+		<MudDivider Vertical=true/>
+		<MudText>
+			My name is Sara Asmussen.  
+			Professionally, I like to joke that I'm an IRL support main.  
+			I'm happiest at work building tools and systems that empower others to do their best work.  
+			On my own time, I enjoy making games, a bit of homelabbing, playing games, and practicing swordsmanship.
+			Occasionally, I like to volunteer to coach game jams and students on the side.
+		</MudText>
+	</MudStack>
 </MudStack>
 
 @code {
