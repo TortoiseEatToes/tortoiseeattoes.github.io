@@ -3,32 +3,27 @@
 	return;
 }
 
-<MudCard id=@ContentId Class="d-flex flex-grow-1">
-	<MudCardHeader Class="d-flex flex-grow-1">
-		<MudStack Class="d-flex flex-grow-1">
-			<MudText Typo=Typo.h4>@Title</MudText>
-			<MudText Typo=Typo.h6>Date: @CreationDate.ToString("MMMM dd, yyyy")</MudText>
-		</MudStack>
-	</MudCardHeader>
+<MudButton Href=@GetHrefPath()>
+	<MudCard id=@ContentId Class="d-flex flex-grow-1">
+		<MudCardHeader Class="d-flex flex-grow-1">
+			<MudStack Class="d-flex flex-grow-1">
+				<MudText Typo=Typo.h4>@Title</MudText>
+				<MudText Typo=Typo.h6>Date: @CreationDate.ToString("MMMM dd, yyyy")</MudText>
+			</MudStack>
+		</MudCardHeader>
 
-	<MudCardContent Class="d-flex flex-grow-1">
-		<MudStack Class="d-flex flex-grow-1">
-			@BlogHeader
-			@if (IsFilterUsed())
-			{
-				<MudDivider />
-				@BlogBody
-			}
-		</MudStack>
-	</MudCardContent>
-
-	@if (!IsFilterUsed())
-	{
-		<MudCardActions>
-			<MudButton Href=@GetHrefPath() Variant=Variant.Filled Color=Color.Primary>Read More</MudButton>
-		</MudCardActions>
-	}
-</MudCard>
+		<MudCardContent Class="d-flex flex-grow-1">
+			<MudStack Class="d-flex flex-grow-1">
+				@BlogHeader
+				@if (IsFilterUsed())
+				{
+					<MudDivider />
+					@BlogBody
+				}
+			</MudStack>
+		</MudCardContent>
+	</MudCard>
+</MudButton>
 
 @code {
 	[Parameter]
