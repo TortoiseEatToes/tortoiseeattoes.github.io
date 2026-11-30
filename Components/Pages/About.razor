@@ -4,7 +4,7 @@
 
 <MudBreakpointProvider>
 	<MudHidden Breakpoint=Breakpoint.SmAndDown>
-		<MudStack Row=true Justify=Justify.Center AlignItems=@AlignItems.Center Spacing=10 Class="flex-grow-1">
+		<MudStack Row=true Justify=Justify.Center AlignItems=@AlignItems.Center Spacing=10 Class="d-flex flex-grow-1">
 			<AboutMeImage/>
 			<MudSpacer/>
 			<AboutMeText />
@@ -12,7 +12,7 @@
 	</MudHidden>
 
 	<MudHidden Breakpoint=Breakpoint.MdAndUp>
-		<MudStack Class="flex-grow-1">
+		<MudStack Class="d-flex flex-grow-1">
 			<AboutMeImage/>
 			<AboutMeText />
 		</MudStack>
