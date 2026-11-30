@@ -1,12 +1,30 @@
 ﻿<BlogPost Title="Homebrew LGTM Stack" CreationDate=@CreationDate Filter=@Filter>
 	<BlogHeader>
 		<MudStack Class="mud-width-full mud-height-full">
-			<MudText>Using Unraid to host an LGTM stack on a home server</MudText>
+			<MudText>Using <MudLink Href="https://unraid.net/">Unraid</MudLink> to host an LGTM stack on a home server</MudText>
 		</MudStack>
 	</BlogHeader>
 
 	<BlogBody>
 		<ConstructionWarning/>
+		
+		<MudText>prometheus.yml</MudText>
+		<pre><code>
+global:
+  external_labels:
+    monitor: 'monitor'
+
+scrape_configs:
+  - job_name: 'server'
+    scrape_interval: 15s
+    static_configs:
+      - targets: ["SERVER_IP:9100"]
+  
+  - job_name: 'desktop'
+    scrape_interval: 60s
+    static_configs:
+      - targets: ["DESKTOP_IP:9182"]
+		</code></pre>
 	</BlogBody>
 </BlogPost>
 
